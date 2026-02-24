@@ -1,0 +1,24 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model Todo {
+    id                  String      @id @default(uuid())
+    title               String      @db.VarChar(64)
+    status              StatusTodo  @default(ON_GOING)
+    problem_desc        String?     @db.VarChar(255)
+    ai_recommendation   String?     @db.Text
+    created_at          BigInt      @db.BigInt
+    updated_at          BigInt?     @db.BigInt
+}
+
+enum StatusTodo {
+    ON_GOING
+    COMPLETED
+    PROBLEM
+}

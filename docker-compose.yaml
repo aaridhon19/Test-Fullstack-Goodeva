@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: todo-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: todo_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend-test-goodeva
+    container_name: todo-backend
+    restart: always
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend-test-goodeva/.env
+    depends_on:
+      - postgres
+
+  frontend:
+    build:
+      context: ./frontend-test-goodeva
+    container_name: todo-frontend
+    restart: always
+    ports:
+      - "3001:3000"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
